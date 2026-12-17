@@ -86,14 +86,14 @@ apiClient.interceptors.response.use(
 
 export function extractApiError(err, fallback = 'Request failed.') {
   const data = err?.response?.data;
-  if (data?.message) return data.message;
-  if (data?.detail) return data.detail;
-  if (data?.details && typeof data.details === 'object') {
+  if (data?.details && typeof data.details === 'object' && (!data.message || data.message === 'Request error')) {
     const firstKey = Object.keys(data.details)[0];
     const val = data.details[firstKey];
     if (Array.isArray(val) && val.length) return `${firstKey}: ${val[0]}`;
-    if (typeof val === 'string') return val;
+    if (typeof val === 'string') return `${firstKey}: ${val}`;
   }
+  if (data?.message) return data.message;
+  if (data?.detail) return data.detail;
   return err?.message || fallback;
 }
 

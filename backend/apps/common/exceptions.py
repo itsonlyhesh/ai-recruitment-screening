@@ -11,8 +11,18 @@ def custom_exception_handler(exc, context):
     if response is not None:
         detail = response.data
         message = 'Request error'
-        if isinstance(detail, dict) and 'detail' in detail:
-            message = str(detail['detail'])
+        if isinstance(detail, dict):
+            if 'detail' in detail:
+                message = str(detail['detail'])
+            else:
+                parts = []
+                for field, errs in detail.items():
+                    if isinstance(errs, list) and errs:
+                        parts.append(f'{field}: {errs[0]}')
+                    elif errs:
+                        parts.append(f'{field}: {errs}')
+                if parts:
+                    message = ' '.join(parts)
         elif isinstance(detail, list) and detail:
             message = str(detail[0])
         response.data = {
