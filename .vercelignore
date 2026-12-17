@@ -2,4 +2,4 @@ backend/
 docker-compose.yml
 render.yaml
 .env
-.env.*
+.env.local
