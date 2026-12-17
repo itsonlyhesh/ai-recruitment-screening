@@ -107,8 +107,8 @@ WSGI_APPLICATION = 'config.wsgi.application'
 ASGI_APPLICATION = 'config.asgi.application'
 
 # Database (PostgreSQL + pgvector in production/Docker, SQLite fallback when DATABASE_URL unset)
-DATABASE_URL = os.getenv('DATABASE_URL', '').strip()
-if DATABASE_URL:
+DATABASE_URL = os.getenv('DATABASE_URL', '').strip().strip('"').strip("'")
+if DATABASE_URL and '://' in DATABASE_URL:
     DATABASES = {
         'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600)
     }
