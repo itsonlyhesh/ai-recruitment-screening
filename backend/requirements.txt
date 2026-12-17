@@ -1,0 +1,47 @@
+# Core Django & REST API
+Django==5.1.4
+djangorestframework==3.15.2
+djangorestframework-simplejwt==5.4.0
+django-cors-headers==4.6.0
+django-filter==24.3
+drf-spectacular==0.28.0
+python-dotenv==1.0.1
+whitenoise==6.8.2
+gunicorn==23.0.0
+
+# Database (PostgreSQL + pgvector)
+psycopg[binary]==3.2.3
+pgvector==0.3.6
+dj-database-url==2.3.0
+
+# Async Processing
+celery==5.4.0
+redis==5.2.1
+
+# Storage
+boto3==1.35.90
+django-storages==1.14.4
+
+# Multi-format Document Processing & OCR
+PyMuPDF==1.25.1
+python-docx==1.1.2
+python-pptx==1.0.2
+openpyxl==3.1.5
+pandas==2.2.3
+Pillow==11.0.0
+pytesseract==0.3.13
+striprtf==0.0.26
+beautifulsoup4==4.12.3
+
+# Report Generation
+reportlab==4.2.5
+
+# AI & NLP (Core + Hybrid Scoring)
+scikit-learn==1.6.0
+numpy==2.2.1
+openai==1.58.1
+spacy==3.8.3
+
+# Testing
+pytest==8.3.4
+pytest-django==4.9.0

@@ -1,0 +1,3 @@
+# Optional heavy local embedding models (used in GPU/Docker ML worker deployments)
+-r requirements.txt
+sentence-transformers==3.3.1
